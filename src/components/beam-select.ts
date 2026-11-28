@@ -97,7 +97,7 @@ export class BeamSelect extends BeamField {
         option::checkmark {
           order: 2;
           margin-left: auto;
-          color: var(--beam-color-accent);
+          color: var(--beam-color-text);
         }
 
         option:disabled {
