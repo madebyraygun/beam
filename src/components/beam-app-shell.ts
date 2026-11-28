@@ -442,9 +442,10 @@ export class BeamAppShell extends LitElement {
 
   updated(changed: PropertyValues<this>): void {
     // Focus went into the drawer; hand it back to the control that opened it
-    // rather than dropping it on the body. Collapsing to the rail on a wide
-    // viewport is not a dismissal and takes no focus with it.
-    if (changed.has('sidebarCollapsed') && this.sidebarCollapsed && this.narrow) {
+    // rather than dropping it on the body. Only closing an open drawer does
+    // this: a page that starts with the drawer shut gives nothing focus, and
+    // collapsing to the rail on a wide viewport is not a dismissal.
+    if (changed.has('sidebarCollapsed') && changed.get('sidebarCollapsed') === false && this.sidebarCollapsed && this.narrow) {
       this.shadowRoot?.querySelector<HTMLButtonElement>('.nav-toggle')?.focus();
     }
     if (changed.has('scrollKey') && changed.get('scrollKey') !== undefined) {

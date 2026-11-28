@@ -397,6 +397,14 @@ describe('beam-app-shell drawer', () => {
 
     expect(el.shadowRoot?.activeElement).toBeNull();
   });
+
+  it('gives nothing focus when a page starts with the drawer shut', async () => {
+    // A phone opens with the drawer away. A focus ring on the toggle before
+    // anyone has touched the page would be noise.
+    const el = await mount({ narrowQuery: viewport(true), sidebarCollapsed: true });
+
+    expect(el.shadowRoot?.activeElement).toBeNull();
+  });
 });
 
 describe('beam-app-shell on a phone', () => {
