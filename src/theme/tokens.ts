@@ -9,6 +9,10 @@
  * `local` tokens are a component's own knobs: the component gives them a
  * value on its host, so a theme need not set them, and a rule on the element
  * from outside overrides that value.
+ *
+ * `fallback` marks a token a theme may leave out: every component that reads
+ * it falls back to this value, which is the look of a theme that predates the
+ * token. The default theme still sets it.
  */
 export interface TokenSpec {
   name: `--beam-${string}`;
@@ -16,6 +20,7 @@ export interface TokenSpec {
   type: 'color' | 'image' | 'length' | 'font-family' | 'font-weight' | 'number' | 'shadow' | 'transition' | 'time';
   purpose: string;
   local?: true;
+  fallback?: string;
 }
 
 export const MONOGRAM_TONES = 7;
@@ -38,7 +43,7 @@ export const TOKENS: readonly TokenSpec[] = [
   { name: '--beam-color-muted', type: 'color', purpose: 'Secondary text: group labels, earlier breadcrumb levels, the status line, icon buttons, placeholders, hints, a neutral badge.' },
   { name: '--beam-color-accent', type: 'color', purpose: 'The accent: a primary button, a switch that is on, a chosen radio, a focused field\'s edge, the search box edge under the pointer.' },
   { name: '--beam-color-on-accent', type: 'color', purpose: 'What sits on the accent: a primary button\'s text, the knob of a switch that is on.' },
-  { name: '--beam-color-on-status', type: 'color', purpose: 'What sits on a status colour: the text on a success or danger toast and on a solid badge.' },
+  { name: '--beam-color-on-status', type: 'color', purpose: 'What sits on a status colour: the text on a success or danger toast and on a solid badge.', fallback: 'var(--beam-color-on-accent)' },
   { name: '--beam-color-focus', type: 'color', purpose: 'The keyboard focus outline on every control.' },
   { name: '--beam-color-success', type: 'color', purpose: 'A success toast; a status segment with tone `ok`; a badge with tone `success`.' },
   { name: '--beam-color-warning', type: 'color', purpose: 'A nav item count or note; a status segment with tone `warning`; a badge with tone `warning`.' },
@@ -64,11 +69,13 @@ export const TOKENS: readonly TokenSpec[] = [
     name: '--beam-backdrop-image',
     type: 'image',
     purpose: 'Behind the shell\'s content area, over `--beam-color-bg`, such as a faint grid. Any `<image>`, or `none`.',
+
+    fallback: 'none',
   },
 
   // Type
   { name: '--beam-font-family', type: 'font-family', purpose: 'The family every component sets in, headings aside.' },
-  { name: '--beam-font-family-display', type: 'font-family', purpose: 'Headings: the page heading, a dialog heading, the product name in the sidebar.' },
+  { name: '--beam-font-family-display', type: 'font-family', purpose: 'Headings: the page heading, a dialog heading, the product name in the sidebar.', fallback: 'var(--beam-font-family)' },
   { name: '--beam-font-size-base', type: 'length', purpose: 'The shell and toast text.' },
   { name: '--beam-font-size-display', type: 'length', purpose: 'The page heading.' },
   { name: '--beam-font-size-body', type: 'length', purpose: 'Nav items, text in fields, dialog text.' },
@@ -117,7 +124,7 @@ export const TOKENS: readonly TokenSpec[] = [
   { name: '--beam-header-height', type: 'length', purpose: 'The top bar and the sidebar header beside it.' },
   { name: '--beam-window-inset', type: 'length', purpose: 'How far the floating panels sit in from the window edge.' },
   { name: '--beam-icon-size', type: 'length', purpose: 'An icon that is not `inline`. Set it on an icon or its container to size it.' },
-  { name: '--beam-icon-stroke', type: 'number', purpose: 'The line weight of every icon, in units of its 24×24 grid.' },
+  { name: '--beam-icon-stroke', type: 'number', purpose: 'The line weight of every icon, in units of its 24×24 grid.', fallback: '2' },
 
   // A component's own knobs
   { name: '--beam-badge-color', type: 'color', purpose: 'A badge colour that is none of its tones, such as a status of the app\'s own. It replaces the tone\'s colour.', local: true },

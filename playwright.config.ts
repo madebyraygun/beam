@@ -14,9 +14,16 @@ export default defineConfig({
     viewport: { width: 1280, height: 800 },
     baseURL: 'http://localhost:9191',
   },
-  webServer: {
-    command: 'npx vite --config e2e/vite.config.ts',
-    url: 'http://localhost:9191',
-    reuseExistingServer: false,
-  },
+  webServer: [
+    {
+      command: 'npx vite --config e2e/vite.config.ts',
+      url: 'http://localhost:9191',
+      reuseExistingServer: false,
+    },
+    {
+      command: 'npx vite --config preview/vite.config.ts --port 9193 --strictPort',
+      url: 'http://localhost:9193/previews.json',
+      reuseExistingServer: false,
+    },
+  ],
 });

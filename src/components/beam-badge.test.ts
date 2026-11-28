@@ -61,8 +61,8 @@ describe('beam-badge', () => {
 
   it('sets the words on a solid badge in on-status, not on-accent', () => {
     const text = styleText(BeamBadge);
-    expect(text).toMatch(/:host\(\[variant='solid'\]\) \.content\s*{[^}]*color:\s*var\(--beam-color-on-status\)/);
-    expect(text).not.toContain('--beam-color-on-accent');
+    expect(text).toMatch(/:host\(\[variant='solid'\]\) \.content\s*{[^}]*color:\s*var\(--beam-color-on-status,\s*var\(--beam-color-on-accent\)\)/);
+    expect(text).not.toMatch(/color:\s*var\(--beam-color-on-accent\)/);
   });
 
   it('draws nothing when it has nothing to say', () => {

@@ -543,9 +543,8 @@ describe('beam-toast status colours', () => {
     const text = styleText(BeamToast);
     for (const variant of ['success', 'danger']) {
       expect(text).toMatch(
-        new RegExp(`\\.toast\\[data-variant='${variant}'\\]\\s*{[^}]*color:\\s*var\\(--beam-color-on-status\\)`),
+        new RegExp(`\\.toast\\[data-variant='${variant}'\\]\\s*{[^}]*color:\\s*var\\(--beam-color-on-status,\\s*var\\(--beam-color-on-accent\\)\\)`),
       );
     }
-    expect(text).not.toContain('--beam-color-on-accent');
   });
 });

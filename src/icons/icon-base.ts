@@ -41,7 +41,7 @@ export abstract class BeamIconBase extends LitElement {
       width: 100%;
       height: 100%;
       fill: var(--beam-icon-fill, none);
-      stroke-width: var(--beam-icon-stroke);
+      stroke-width: var(--beam-icon-stroke, 2);
     }
   `;
 

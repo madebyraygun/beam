@@ -91,7 +91,7 @@ export class BeamBadge extends LitElement {
       display: inline-flex;
       align-items: center;
       gap: inherit;
-      color: var(--beam-color-on-status);
+      color: var(--beam-color-on-status, var(--beam-color-on-accent));
       font-weight: var(--beam-font-weight-semibold);
     }
 

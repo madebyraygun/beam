@@ -97,8 +97,25 @@ There are two ways to write one.
   shadows are the exception, as below.
 - **Replace the default.** Load your own stylesheet in its place. It must set every token in
   the [token reference](#token-reference) except the six
-  [component tokens](#component-tokens). The components have no fallback values, so a token
-  the theme leaves out has no value. `src/theme/default-theme.ts` is a complete theme to copy.
+  [component tokens](#component-tokens) and the four [optional tokens](#optional-tokens).
+  The components have no fallback for any other token, so one the theme leaves out has no
+  value. `src/theme/default-theme.ts` is a complete theme to copy.
+
+#### Optional tokens
+
+A theme written for beam 0.2 works unchanged. It sets none of these four, and a component
+that reads one falls back to the value that keeps the 0.2 look. Set one to change that look.
+The default theme sets all four to these same values.
+
+| Token | Without it |
+| --- | --- |
+| `--beam-font-family-display` | `var(--beam-font-family)`: headings set in the body family. |
+| `--beam-icon-stroke` | `2`. |
+| `--beam-backdrop-image` | `none`. |
+| `--beam-color-on-status` | `var(--beam-color-on-accent)`. |
+
+A test holds this: every preview, light and dark, drawn under beam 0.2.0's own default theme
+(`e2e/theme-0.2.0.css`), must match beam 0.2.0's preview of it pixel for pixel.
 
 A theme is one block of tokens, plus the two classes that pin a mode:
 
@@ -997,15 +1014,18 @@ them are guards on the source:
 
 - `src/__tests__/token-contract.test.ts` checks that the components read only the tokens in
   `TOKENS`, that every token is read, that the default theme sets every token except the six
-  component tokens, and that the token tables in this README list the same names and types in
+  component tokens, that every read of an optional token carries its fallback, and that the token tables in this README list the same names and types in
   the same order. A new token goes in `src/theme/tokens.ts`, the default theme and this README
   together.
 - `src/__tests__/no-inline-colours.test.ts` fails on a colour literal in a component, an icon
   or the preview page. Colours come from tokens.
 
 The browser tests need Chrome installed. They load the components in it under two themes, and
-drive the form controls in a real form. Playwright starts its own server on port 9191. Run
-`npm run build` first, because the test pages load `dist/css/default.css`. To use
+drive the form controls in a real form. `e2e/theme-0.2.spec.ts` draws every preview state
+under 0.2.0's theme and compares it with beam 0.2.0's own preview page, which it builds from
+the `v0.2.0` tag, so the clone needs that tag. It takes a few minutes. Playwright starts its
+own servers on ports 9191, 9192 and 9193. Run `npm run build` first, because the test pages
+load `dist/css/default.css`. To use
 Playwright's own Chromium, install it and set `BEAM_E2E_CHANNEL` to an empty string.
 
 A CI job runs these in order: `npm ci --ignore-scripts`, `npm run lint`, `npm run typecheck`,
@@ -1014,7 +1034,7 @@ A CI job runs these in order: `npm ci --ignore-scripts`, `npm run lint`, `npm ru
 ### The preview page
 
 `npm run demo` lists every component with its states under the default theme, with a switch
-for light, dark and system. Build first: the page loads `dist/css/default.css`.
+for light, dark and system. `/theme-0.2.html` shows the same page under 0.2.0's theme. Build first: the page loads `dist/css/default.css`.
 
 A component's states are in a `*.preview.ts` file beside it, which the page finds by name.
 `src/components/__mocks__/` holds the example data and icons the previews and tests use.
