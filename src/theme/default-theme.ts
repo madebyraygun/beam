@@ -25,6 +25,7 @@ const theme = css`
   --beam-color-muted: light-dark(#5c5c5c, #a3a3a3);
   --beam-color-accent: light-dark(#2563eb, #7aa7ff);
   --beam-color-on-accent: light-dark(#ffffff, #161616);
+  --beam-color-on-status: var(--beam-color-on-accent);
   --beam-color-focus: light-dark(#2563eb, #7aa7ff);
   --beam-color-success: light-dark(#15803d, #86efac);
   --beam-color-warning: light-dark(#a16207, #fcd34d);
@@ -48,8 +49,10 @@ const theme = css`
   --beam-tone-6: #ccecef;
   --beam-tone-7: #e6e6e6;
   --beam-accent-image: linear-gradient(light-dark(#2563eb, #7aa7ff), light-dark(#2563eb, #7aa7ff));
+  --beam-backdrop-image: none;
 
   --beam-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --beam-font-family-display: var(--beam-font-family);
   --beam-font-size-base: 14px;
   --beam-font-size-display: 24px;
   --beam-font-size-body: 14px;
@@ -92,6 +95,7 @@ const theme = css`
   --beam-header-height: 48px;
   --beam-window-inset: 8px;
   --beam-icon-size: 20px;
+  --beam-icon-stroke: 2;
 `;
 
 /** What changes in the dark and is not a colour: the shadows grow. */

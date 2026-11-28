@@ -157,13 +157,13 @@ export class BeamToast extends LitElement {
     .toast[data-variant='success'] {
       background: var(--beam-color-success);
       border-color: var(--beam-color-success);
-      color: var(--beam-color-on-accent);
+      color: var(--beam-color-on-status, var(--beam-color-on-accent));
     }
 
     .toast[data-variant='danger'] {
       background: var(--beam-color-danger);
       border-color: var(--beam-color-danger);
-      color: var(--beam-color-on-accent);
+      color: var(--beam-color-on-status, var(--beam-color-on-accent));
     }
 
     .action {

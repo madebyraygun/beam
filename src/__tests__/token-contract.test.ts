@@ -44,10 +44,31 @@ describe('the token contract', () => {
   it('leaves every theme token to the theme: no var() fallback', () => {
     const hits = sources.flatMap(({ file, text }) =>
       [...text.matchAll(/var\(\s*(--[\w-]+)\s*,/g)]
-        .filter((m) => !TOKENS.find((t) => t.name === m[1])?.local)
+        .filter((m) => {
+          const token = TOKENS.find((t) => t.name === m[1]);
+          return !token?.local && token?.fallback === undefined;
+        })
         .map((m) => `${file}: ${m[0]}`),
     );
     expect(hits).toEqual([]);
+  });
+
+  it('falls back on every read of an optional token, to the value a theme without it had', () => {
+    const optional = TOKENS.filter((t) => t.fallback !== undefined);
+    expect(optional.map((t) => t.name).sort()).toEqual([
+      '--beam-backdrop-image',
+      '--beam-color-on-status',
+      '--beam-font-family-display',
+      '--beam-icon-stroke',
+    ]);
+    const bare = sources.flatMap(({ file, text }) =>
+      optional.flatMap((t) => {
+        const reads = text.split(`var(${t.name}`).length - 1;
+        const withFallback = text.split(`var(${t.name}, ${t.fallback})`).length - 1;
+        return reads === withFallback ? [] : [`${file}: ${t.name} read ${reads}×, ${withFallback}× with its fallback`];
+      }),
+    );
+    expect(bare).toEqual([]);
   });
 
   it('is filled by the default theme, all but the components’ own knobs', () => {
