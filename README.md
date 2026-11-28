@@ -1,9 +1,10 @@
 # beam
 
 beam is a small library of [Lit](https://lit.dev) web components for building application
-interfaces: an app shell with its navigation, breadcrumb, status line and toasts, and a set of
-form controls. Every component takes its look from `--beam-` CSS custom properties and its
-words from properties, so each app that uses it brings its own theme and its own labels.
+interfaces: an app shell with its navigation, breadcrumb, status line and toasts, badges, and
+a set of form controls. Every component takes its look from `--beam-` CSS custom properties
+and its words from properties, so each app that uses it brings its own theme and its own
+labels.
 
 It is the shared base of two apps, Nigel (accounting) and Tack (a file-based task board), and
 it is for anyone who wants the same components under a theme of their own. A neutral default
@@ -95,7 +96,7 @@ There are two ways to write one.
   `light-dark(light, dark)` follows the mode; a plain colour is the same in both. The two
   shadows are the exception, as below.
 - **Replace the default.** Load your own stylesheet in its place. It must set every token in
-  the [token reference](#token-reference) except the four
+  the [token reference](#token-reference) except the six
   [component tokens](#component-tokens). The components have no fallback values, so a token
   the theme leaves out has no value. `src/theme/default-theme.ts` is a complete theme to copy.
 
@@ -186,18 +187,19 @@ These are all the custom properties the components read. `TOKENS`, exported from
 | --- | --- | --- |
 | `--beam-color-bg` | color | The window behind everything: the shell, the search keycap. |
 | `--beam-color-surface` | color | A raised surface: the search box, a dialog, an open select or combobox list, the chosen segment of a segmented radio group. |
-| `--beam-color-surface-alt` | color | A recessed strip: the banner under the top bar, a dialog footer, the track of a segmented radio group. Also a combobox badge with no colour of its own. |
+| `--beam-color-surface-alt` | color | A recessed strip: the banner under the top bar, a dialog footer, the track of a segmented radio group. Also a combobox badge with no colour of its own, and a soft badge. |
 | `--beam-color-panel` | color | The floating sidebar and status line. |
 | `--beam-color-border` | color | Edges: the panels, the banner, the search box, buttons, fields, dialogs. |
-| `--beam-color-border-soft` | color | Dividers inside a surface: between status segments, above the sidebar footer, above a dialog footer. |
+| `--beam-color-border-soft` | color | Dividers inside a surface: between status segments, above the sidebar footer, above a dialog footer. Also the edge of a neutral soft badge. |
 | `--beam-color-text` | color | Body text, nav items, the current breadcrumb level, text in controls. |
-| `--beam-color-muted` | color | Secondary text: group labels, earlier breadcrumb levels, the status line, icon buttons, placeholders, hints. |
+| `--beam-color-muted` | color | Secondary text: group labels, earlier breadcrumb levels, the status line, icon buttons, placeholders, hints, a neutral badge. |
 | `--beam-color-accent` | color | The accent: a primary button, a switch that is on, a chosen radio, a focused field's edge, the search box edge under the pointer. |
-| `--beam-color-on-accent` | color | What sits on the accent: a primary button's text, the knob of a switch that is on. Also the text on a success or danger toast. |
+| `--beam-color-on-accent` | color | What sits on the accent: a primary button's text, the knob of a switch that is on. |
+| `--beam-color-on-status` | color | What sits on a status colour: the text on a success or danger toast and on a solid badge. |
 | `--beam-color-focus` | color | The keyboard focus outline on every control. |
-| `--beam-color-success` | color | A success toast; a status segment with tone `ok`. |
-| `--beam-color-warning` | color | A nav item count or note; a status segment with tone `warning`. |
-| `--beam-color-danger` | color | A danger button, a field in error and its message, a danger toast, a status segment with tone `danger`. |
+| `--beam-color-success` | color | A success toast; a status segment with tone `ok`; a badge with tone `success`. |
+| `--beam-color-warning` | color | A nav item count or note; a status segment with tone `warning`; a badge with tone `warning`. |
+| `--beam-color-danger` | color | A danger button, a field in error and its message, a danger toast, a status segment with tone `danger`, a badge with tone `danger`. |
 | `--beam-color-hover` | color | What a button or nav item sits on under the pointer. |
 | `--beam-color-selected` | color | The active nav item; the highlighted option in a select or combobox list. |
 | `--beam-color-overlay` | color | The veil behind an open dialog, and behind the sidebar drawer on a narrow screen. |
@@ -217,20 +219,22 @@ These are all the custom properties the components read. `TOKENS`, exported from
 | `--beam-tone-6` | color | Monogram tile fill 6 of 7. |
 | `--beam-tone-7` | color | Monogram tile fill 7 of 7. |
 | `--beam-accent-image` | image | Fill of the product name in the sidebar and the edge of the active nav item. Any `<image>`; one colour is `linear-gradient(c, c)`. |
+| `--beam-backdrop-image` | image | Behind the shell's content area, over `--beam-color-bg`, such as a faint grid. Any `<image>`, or `none`. |
 
 #### Type
 
 | Token | Type | Purpose |
 | --- | --- | --- |
-| `--beam-font-family` | font-family | The one family every component sets in. |
+| `--beam-font-family` | font-family | The family every component sets in, headings aside. |
+| `--beam-font-family-display` | font-family | Headings: the page heading, a dialog heading, the product name in the sidebar. |
 | `--beam-font-size-base` | length | The shell and toast text. |
 | `--beam-font-size-display` | length | The page heading. |
 | `--beam-font-size-body` | length | Nav items, text in fields, dialog text. |
 | `--beam-font-size-control` | length | The breadcrumb, buttons, field labels. |
-| `--beam-font-size-caption` | length | The status line, keycaps, the large monogram, hints and error messages. |
-| `--beam-font-size-label` | length | Uppercase group labels in the sidebar and in a combobox list. |
+| `--beam-font-size-caption` | length | The status line, keycaps, the large monogram, hints and error messages, a large badge. |
+| `--beam-font-size-label` | length | Uppercase group labels in the sidebar and in a combobox list; a badge. |
 | `--beam-font-weight-medium` | font-weight | The page heading, the active nav item, the current breadcrumb level, toasts, field labels. |
-| `--beam-font-weight-semibold` | font-weight | The status line monogram, a dialog heading, the matched text in a combobox. |
+| `--beam-font-weight-semibold` | font-weight | The status line monogram, a dialog heading, the matched text in a combobox, the words on a solid badge. |
 | `--beam-font-weight-bold` | font-weight | The product name, monogram initials, a toast action. |
 | `--beam-line-height` | number | The shell line height. |
 | `--beam-letter-spacing-tight` | length | The page heading. |
@@ -258,7 +262,7 @@ These are all the custom properties the components read. `TOKENS`, exported from
 | Token | Type | Purpose |
 | --- | --- | --- |
 | `--beam-radius-xs` | length | The status line monogram. |
-| `--beam-radius-sm` | length | The small monogram, toast buttons, a focused status segment, rows in a select or combobox list. |
+| `--beam-radius-sm` | length | The small monogram, toast buttons, a focused status segment, rows in a select or combobox list, a badge. |
 | `--beam-radius-md` | length | Nav items, toggles, breadcrumb buttons, the banner, toasts, the large monogram, fields. |
 | `--beam-radius-lg` | length | The status line, a dialog. |
 | `--beam-radius-xl` | length | The sidebar. |
@@ -289,11 +293,15 @@ These are all the custom properties the components read. `TOKENS`, exported from
 | `--beam-header-height` | length | The top bar and the sidebar header beside it. |
 | `--beam-window-inset` | length | How far the floating panels sit in from the window edge. |
 | `--beam-icon-size` | length | An icon that is not `inline`. Set it on an icon or its container to size it. |
+| `--beam-icon-stroke` | number | The line weight of every icon, in units of its 24×24 grid. |
+| `--beam-badge-color` | color | A badge colour that is none of its tones, such as a status of the app's own. It replaces the tone's colour. |
+| `--beam-badge-radius` | length | A badge's corners. Defaults to `--beam-radius-sm`. |
 
 #### Component tokens
 
-A theme does not set these four. The monogram and the toast give theirs a value, and an icon
-is an outline until `--beam-icon-fill` is set. Set one on the element to override it.
+A theme does not set these six. The monogram and the toast give theirs a value, a badge
+takes its tone's colour and `--beam-radius-sm` until told otherwise, and an icon is an outline
+until `--beam-icon-fill` is set. Set one on the element to override it.
 
 | Token | Type | Purpose |
 | --- | --- | --- |
@@ -522,6 +530,40 @@ print the name beside it.
 | Parts | `tile` |
 
 `monogramInitials(name)` and `monogramTone(seed)` are exported for an app that draws its own.
+
+#### `beam-badge`
+
+A small tag: a word or two about a row, a card or a record, such as a tag name, "Archived" or
+an invoice's status. The words are its content.
+
+```html
+<beam-badge>design</beam-badge>
+<beam-badge tone="danger" variant="outline" dot>Overdue</beam-badge>
+<beam-badge tone="danger" variant="solid">Blocked</beam-badge>
+<beam-badge style="--beam-badge-color: var(--my-status-doing)">Doing</beam-badge>
+```
+
+| Attribute | Default | Purpose |
+| --- | --- | --- |
+| `tone` | `neutral` | `neutral`, `success`, `warning` or `danger`: the colour, from the theme. |
+| `variant` | `soft` | `soft` sets the words in the colour on a recessed fill. `outline` draws the edge in it too, with no fill. `solid` fills the badge with it and sets the words in `--beam-color-on-status`. |
+| `size` | `m` | `m` is 20px tall; `l` is 24px, for a badge beside a page heading. |
+| `dot` | `false` | A dot in the colour before the words. |
+
+For a colour none of the tones name, such as an app's own status, set `--beam-badge-color` on
+the badge. It replaces the tone's colour in every variant. `--beam-badge-radius` sets the
+corners, on one badge or on `:root` for all of them.
+
+The words carry the meaning, so colour is never the only thing that tells two badges apart.
+The badge has no role and is read as its text. A badge with no content draws nothing.
+
+| | |
+| --- | --- |
+| Slots | default: the words, which may hold a link or a button; `mark`: something before the words in place of the dot, such as an icon |
+| Parts | `content`, `dot` |
+
+A mark is decoration. A beam icon with no `label` is already hidden from assistive technology;
+a text glyph, such as ▲, needs `aria-hidden="true"`.
 
 #### `beam-toast`
 
@@ -954,7 +996,7 @@ The unit tests cover each component's behaviour and run axe on every preview sta
 them are guards on the source:
 
 - `src/__tests__/token-contract.test.ts` checks that the components read only the tokens in
-  `TOKENS`, that every token is read, that the default theme sets every token except the four
+  `TOKENS`, that every token is read, that the default theme sets every token except the six
   component tokens, and that the token tables in this README list the same names and types in
   the same order. A new token goes in `src/theme/tokens.ts`, the default theme and this README
   together.

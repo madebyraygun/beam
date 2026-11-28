@@ -17,6 +17,7 @@ export {
   type ToastDetail,
   type ToastVariant,
 } from './beam-toast.js';
+export { BeamBadge, type BadgeTone, type BadgeVariant } from './beam-badge.js';
 export { BeamButton } from './beam-button.js';
 export { BeamInput } from './beam-input.js';
 export { BeamTextarea } from './beam-textarea.js';
