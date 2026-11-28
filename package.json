@@ -1,6 +1,6 @@
 {
   "name": "@madebyraygun/beam",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "beam: Lit components for an application shell (frame, sidebar, breadcrumb, status line, search box, monogram, badge, toast), form controls (button, input, textarea, select, combobox, radio group, switch, dialog) and icons, styled through a documented token contract",
   "type": "module",
