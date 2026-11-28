@@ -15,7 +15,8 @@ import { property } from 'lit/decorators.js';
  * than the token, which is what every status mark needs.
  *
  * `--beam-icon-fill` fills the shape as well as stroking it; it inherits, so a
- * control sets it on itself for the icon inside.
+ * control sets it on itself for the icon inside. `--beam-icon-stroke` is the
+ * line weight, from the theme.
  */
 export abstract class BeamIconBase extends LitElement {
   static styles = css`
@@ -40,6 +41,7 @@ export abstract class BeamIconBase extends LitElement {
       width: 100%;
       height: 100%;
       fill: var(--beam-icon-fill, none);
+      stroke-width: var(--beam-icon-stroke);
     }
   `;
 
@@ -59,7 +61,6 @@ export abstract class BeamIconBase extends LitElement {
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
         role=${this.label ? 'img' : 'presentation'}

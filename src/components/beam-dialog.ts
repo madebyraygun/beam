@@ -52,6 +52,7 @@ export class BeamDialog extends LitElement {
 
       h2 {
         margin: 0;
+        font-family: var(--beam-font-family-display);
         font-size: 16px;
         font-weight: var(--beam-font-weight-semibold);
       }

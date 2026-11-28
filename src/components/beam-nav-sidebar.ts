@@ -103,6 +103,7 @@ export class BeamNavSidebar extends LitElement {
       }
 
       .wordmark {
+        font-family: var(--beam-font-family-display);
         font-size: 15px;
         font-weight: var(--beam-font-weight-bold);
         letter-spacing: -0.01em;

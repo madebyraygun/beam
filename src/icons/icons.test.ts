@@ -114,3 +114,12 @@ describe('inline sizing', () => {
 });
 
 describePreviewA11y(preview);
+
+describe('icon stroke', () => {
+  it('takes its line weight from --beam-icon-stroke, not an attribute', async () => {
+    expect(sheet(BeamIconBase)).toMatch(/svg\s*{[^}]*stroke-width:\s*var\(--beam-icon-stroke\)/);
+    const el = await mount(ICON_TAGS[0]);
+    expect(el.shadowRoot?.querySelector('svg')?.hasAttribute('stroke-width')).toBe(false);
+    el.remove();
+  });
+});

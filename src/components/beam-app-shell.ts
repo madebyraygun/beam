@@ -180,6 +180,7 @@ export class BeamAppShell extends LitElement {
         overflow: auto;
         overscroll-behavior: contain;
         padding: 4px 16px 16px 20px;
+        background-image: var(--beam-backdrop-image);
         min-height: 0;
       }
 
@@ -215,6 +216,7 @@ export class BeamAppShell extends LitElement {
 
       .title {
         margin: 0;
+        font-family: var(--beam-font-family-display);
         font-size: var(--beam-font-size-display);
         font-weight: var(--beam-font-weight-medium);
         letter-spacing: var(--beam-letter-spacing-tight);

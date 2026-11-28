@@ -537,3 +537,15 @@ describe('beam-toast placement', () => {
 describePreviewA11y(preview);
 
 describePrintHiding(BeamToast, ':host');
+
+describe('beam-toast status colours', () => {
+  it('sets the words on a success or danger toast in on-status, which is not an accent fill', () => {
+    const text = styleText(BeamToast);
+    for (const variant of ['success', 'danger']) {
+      expect(text).toMatch(
+        new RegExp(`\\.toast\\[data-variant='${variant}'\\]\\s*{[^}]*color:\\s*var\\(--beam-color-on-status\\)`),
+      );
+    }
+    expect(text).not.toContain('--beam-color-on-accent');
+  });
+});
